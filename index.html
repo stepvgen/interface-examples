@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Магазин пластинок и выбор места в коворкинге.">
+<title>Канавка и У окна</title>
+<style>
+:root{font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;color-scheme:dark;--bg:#151615;--panel:#1e201e;--text:#f5f5ec;--sub:#b8bbb3;--rule:#3e4139;--accent:#cefa51;--on:#17220a;--round:7px;--serif:Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:var(--bg)}
+body.window{color-scheme:light;--bg:#f7f6ed;--panel:#fffff8;--text:#163b32;--sub:#4d655c;--rule:#cdd6c9;--accent:#155a48;--on:#fffef7;--round:18px}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:1px solid var(--rule);background:var(--panel);padding:.58em .85em;border-radius:var(--round);font-weight:600;min-height:44px}
+:focus-visible{outline:3px solid #ef843e;outline-offset:3px}
+button:hover{border-color:var(--sub)}
+[aria-pressed=true],.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
+[disabled]{cursor:not-allowed;opacity:.55}
+input,select{min-width:0;max-width:100%;background:var(--panel);border:1px solid var(--rule);border-radius:var(--round);padding:.55em .72em;min-height:44px}
+input{width:100%}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.07}h1,h2{letter-spacing:-.042em}
+h1{font-size:clamp(2.5rem,5.5vw,5.65rem)}
+.window h1,.window h2,.window h3{font-family:var(--serif);font-weight:700}
+h2{font-size:clamp(1.65rem,3.7vw,2.75rem)}
+h3{font-size:1.1rem}li{margin-bottom:.45rem}small,.fine{font-size:.875rem;color:var(--sub)}
+.loud{font-weight:700;white-space:nowrap}a{color:inherit}
+.frame{width:min(1230px,100%);margin:auto;padding-inline:clamp(16px,4vw,50px)}
+.top{border-bottom:1px solid #4d514b;background:#111211;color:#f7f7f1}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:65px;padding-block:9px;flex-wrap:wrap}
+.toprow nav,.row,.tags,.act,.sort,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.switch{border-color:#454942;background:#232423}
+.switch[aria-pressed=true]{color:#161e0f;background:#ccfa57;border-color:#ccfa57}
+.topname{font-size:.81rem;text-transform:uppercase;letter-spacing:.12em;color:#d2dbc9}
+.content{padding-top:24px;padding-bottom:36px}
+.kicker{font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.65fr);align-items:end;gap:20px;padding-top:26px;padding-bottom:28px;border-bottom:1px solid var(--rule);margin-bottom:20px}
+.hero .kicker{color:var(--accent);margin-bottom:.65em}
+.hero p{color:var(--sub);max-width:29em}.hero h1:focus{outline:none}
+.hero .description{display:grid;gap:12px;justify-self:end}
+.window .hero{align-items:center;border-color:var(--rule)}
+.window .hero h1{font-style:italic}
+.window .hero p{max-width:25em}
+.field{display:grid;gap:4px;font-size:.88rem;min-width:0}
+.bar{justify-content:space-between;margin:16px 0}
+.filters{display:flex;align-items:end;flex-wrap:wrap;gap:10px}
+.filters .query{min-width:min(100%,230px);flex:1}
+.filters select{width:100%}
+.tags button,.pill{border-radius:100px}
+.pill{display:inline-flex;align-items:center;background:var(--panel);border:1px solid var(--rule);color:var(--sub);padding:5px 10px;min-height:30px;font-size:.85rem}
+.recgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,25px)}
+.record{display:grid;gap:9px;align-content:start}
+.record-card{width:100%;background:none;border:none;padding:0;text-align:left;display:grid;gap:10px;min-width:0}
+.record-card:focus-visible{outline-offset:6px}
+.record-card img,.record-card svg{display:block;width:100%;aspect-ratio:1;border-radius:3px}
+.record-title{font-size:clamp(1.04rem,2.4vw,1.7rem);line-height:1.18;display:block}
+.record-card .fine{line-height:1.2}
+.record .under{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.record .save{line-height:1;font-size:1.2rem;padding:0;width:44px;min-width:44px}
+.stock{color:#ffaf8b}.loud[hidden], [hidden]{display:none!important}
+.empty{padding:34px clamp(16px,4vw,40px);border:1px dashed var(--rule);border-radius:var(--round);display:grid;gap:12px;justify-items:start}
+dialog{border:1px solid var(--rule);border-radius:var(--round);color:var(--text);background:var(--bg);padding:0;width:min(calc(100% - 24px),840px);max-width:100%;max-height:calc(100% - 24px);margin:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#070c080b;backdrop-filter:blur(6px);background:#010502b8}
+.d-head{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--rule)}
+.d-head button{font-size:1.1rem}
+.d-body{padding:clamp(16px,3vw,27px)}
+.vinyl-detail{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(14px,3vw,28px);align-items:start}
+.vinyl-detail svg{display:block;width:100%;border-radius:3px}
+.stack{display:grid;gap:13px;min-width:0}
+.s-line{border-top:1px solid var(--rule);padding-top:13px}
+.catalog-pair{padding-block:7px}
+.waveform{display:flex;align-items:center;gap:2px;height:34px;flex:1}
+.waveform i{background:var(--accent);width:3px;border-radius:1px;opacity:.5}
+.media-controls{flex-wrap:nowrap;gap:10px}
+.maplayout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(275px,1fr);gap:16px;align-items:start}
+.map{position:relative;isolation:isolate;border:1px solid var(--rule);border-radius:var(--round);background:#e9e9dc;overflow:hidden;min-height:360px;aspect-ratio:1.25}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.pin{position:absolute;transform:translate(-50%,-50%);padding:.46em .72em;box-shadow:0 2px 0 #34554440;border-radius:999px;min-height:40px;border:0;white-space:nowrap}
+.places{display:grid;gap:10px}
+.place{background:var(--panel);border:1px solid var(--rule);border-radius:var(--round);padding:16px;display:grid;gap:9px}
+.place.on{outline:2px solid var(--accent);outline-offset:-2px}
+.split{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.plan{border:1.5px solid #c3cbb7;background:#f0efe4;padding:12px;border-radius:14px}
+.plan-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.plan-grid button{padding:0;background:#e0f0dc;border-color:#a0bda1}
+.plan-grid button[aria-pressed=true]{background:#155a48;color:#fff}
+.plan-grid button[disabled]{background:#e3e2d8;border-color:#d5d5c8}
+.plan-edge{text-transform:uppercase;text-align:center;letter-spacing:.2em;color:#4c6456;font-size:.82rem;border-block:2px solid #afcccc;padding:8px 0}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.875rem;color:var(--sub)}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:3px;background:#c4dbbf;margin-right:5px;vertical-align:middle}.legend .selected{background:#155a48}.legend .busy{background:#cbc9bd}
+.saved{background:#e5efe1;border:1px solid #a2b6a5;padding:10px 13px;border-radius:10px}
+footer{border-top:1px solid var(--rule);padding-block:16px;font-size:.875rem;color:var(--sub)}
+@media(max-width:850px){.recgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.toprow{justify-content:flex-start}.topname{flex:auto}}
+@media(max-width:640px){.hero{grid-template-columns:1fr;gap:10px;padding-top:9px;padding-bottom:20px}.hero .description{justify-self:start}.maplayout,.vinyl-detail{grid-template-columns:1fr}.map{min-height:285px;aspect-ratio:1.13}.vinyl-detail svg{max-width:260px;margin:auto}.filters .query{min-width:100%}.content{padding-top:19px}.bar{align-items:flex-start}.places{gap:8px}}
+@media(max-width:360px){.toprow nav{gap:4px}.switch{padding-inline:.6em}.sort{gap:4px}.map{min-height:245px}.filters{gap:6px}.filters button,.filters select{font-size:.86rem}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="frame toprow"><span class="topname">Канавка / У окна</span><nav aria-label="Проекты"><button class="switch" data-demo="records" aria-pressed="true">Канавка</button><button class="switch" data-demo="spaces" aria-pressed="false">У окна</button></nav></div>
+</header>
+<main class="frame content" id="app"></main>
+<footer><div class="frame">Оплата и оформление брони недоступны.</div></footer>
+<dialog id="detail" aria-labelledby="dialog-title">
+ <div class="d-head"><span class="fine" id="detail-label">Карточка</span><button id="close" type="button" aria-label="Закрыть">×</button></div>
+ <section class="d-body" id="dialog-body"></section>
+</dialog>
+<script>
+'use strict';
+const app=document.querySelector('#app'), dialog=document.querySelector('#detail'), body=document.querySelector('#dialog-body'), detailLabel=document.querySelector('#detail-label');
+const rub=n=>n.toLocaleString('ru-RU')+' ₽';
+const get=(k,f)=>{try{return JSON.parse(localStorage.getItem('portfolio-2026-'+k))??f}catch{return f}};
+const set=(k,v)=>{try{localStorage.setItem('portfolio-2026-'+k,JSON.stringify(v))}catch{}};
+const html=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=[
+ {id:'pol',title:'Полюс',by:'Кромка',genre:'Электроника',price:3200,year:2026,stock:true,ed:['Чёрный, 180 г','Цветной, 140 г'],track:'Первый снег'},
+ {id:'tide',title:'Отлив',by:'Ион',genre:'Электроника',price:2700,year:2025,stock:true,ed:['Чёрный, 180 г'],track:'Линия берега'},
+ {id:'quiet',title:'Тише',by:'Мел и соль',genre:'Джаз',price:3600,year:2024,stock:false,ed:['Чёрный, 140 г'],track:'Воскресенье'},
+ {id:'shift',title:'Сдвиг',by:'Тактовый',genre:'Электроника',price:2900,year:2023,stock:true,ed:['Цветной, 140 г'],track:'Петля'}
+];
+const r={genre:'',stock:false,query:'',sort:'new',likes:new Set(get('likes',[])),only:false,cart:get('cart',[]),edition:0,item:null};
+const S=[
+ {id:'flax',title:'Бюро «Лён»',area:'Центр',cost:200,x:54,y:48,address:'Липовая, 6',quiet:true,base:[2,3,5,9,12]},
+ {id:'port',title:'Порт',area:'Набережная',cost:180,x:76,y:76,address:'Речной спуск, 2',quiet:false,base:[2,4,5,6,9,11,12]},
+ {id:'mill',title:'Мельница',area:'Центр',cost:250,x:30,y:28,address:'Маячная, 3',quiet:true,base:[1,3,7,9,10,12]}
+];
+const s={area:'',quiet:false,period:'afternoon',spot:'',desk:null,saved:null};
+const periods={morning:{label:'Сегодня, 09:00–11:00',hours:2},afternoon:{label:'Сегодня, 14:00–17:00',hours:3},evening:{label:'Сегодня, 18:00–20:00',hours:2}};
+const desks=p=>p.base.filter(d=>!(s.period==='morning'&&d%2===0)&&!(s.period==='evening'&&(p.id!=='port'||d%2!==0)));
+const cost=p=>p.cost*periods[s.period].hours;
+const accent='#cefa51',dark='#101210';
+function art(k){
+ const a=(x,i)=>x.map((_,n)=>i(n)).join('');
+ const seq=(n,f)=>a(Array(n).fill(0),f);
+ const C=(x,y,r,f,stroke='none',w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+ const B=(cl)=>'<rect width="200" height="200" fill="'+cl+'"/>';
+ const T=(x,y,t,f='white',sz=18,anchor='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+f+'" font-family="system-ui,sans-serif" font-size="'+sz+'" font-weight="800">'+t+'</text>';
+ if(k==='pol')return '<svg viewBox="0 0 200 200" aria-hidden="true">'+B('#ff592a')+'<g transform="translate(100 100) rotate(-27)">'+seq(19,i=>{const h=i*7.7-69,q=42*Math.sin(i*.31+.4),rx=Math.sqrt(1-(i-9)**2/95)*75;return '<rect x="'+(q-rx)+'" y="'+h+'" width="'+(rx*2)+'" height="5" rx="2.5" fill="'+dark+'"/>'})+'</g>'+T(10,21,'КРОМКА',dark,14)+T(189,189,'ПОЛЮС',dark,17,'end')+'</svg>';
+ if(k==='tide')return '<svg viewBox="0 0 200 200" aria-hidden="true">'+B('#d5e2ff')+seq(28,i=>'<polyline points="'+seq(121,t=>{const rad=t/60*Math.PI,j=34+2.2*i-11*Math.cos(rad*5-.05*i);return (100+j*Math.cos(rad)).toFixed(2)+','+(106+j*Math.sin(rad)).toFixed(2)+' '})+'" fill="none" stroke="#2338c2" stroke-width=".9"/>')+T(100,109,'ИОН','#2436c1',12,'middle')+'</svg>';
+ if(k==='quiet')return '<svg viewBox="0 0 200 200" aria-hidden="true">'+B('#edd7d4')+seq(100,i=>C(10+20*(i%10),10+20*~~(i/10),10-9.8*Math.abs(Math.sin(~~(i/10)*.65+i%10*.4)),'#74334b'))+'<rect x="22" y="73" width="156" height="54" fill="#74334b"/>'+T(100,109,'ТИШЕ','#ffdfd4',23,'middle')+'</svg>';
+ return '<svg viewBox="0 0 200 200" aria-hidden="true">'+B('#d5ff62')+seq(28,i=>C(i<14?0:200,i<14?130:50,4+11*(i%14),'none','#233021',6))+'<rect x="9" y="9" width="101" height="39" fill="#18291f"/>'+T(16,36,'СДВИГ','#d5ff62',23)+'</svg>';
+}
+function lookmap(){
+ let blocks='';
+ for(let i=-3;i<9;i++)for(let j=-4;j<9;j++){
+  let x=i*65,y=j*52;
+  blocks+='<rect x="'+(x+4)+'" y="'+(y+4)+'" width="56" height="42" rx="4" fill="#e3e2d4"/>';
+  for(let k=0;k<6;k++)blocks+='<rect x="'+(x+8+k%3*17)+'" y="'+(y+8+Math.floor(k/3)*19)+'" width="'+(10+(i*i+j*j+k)%4)+'" height="13" rx="2" fill="#d4d6c9"/>';
+ }
+ return '<svg viewBox="0 0 520 410" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="520" height="410" fill="#fffdf4"/><g transform="rotate(-18 260 205)">'+blocks+'<rect x="263" y="5" width="189" height="152" rx="10" fill="#c6ddb6"/><path d="M267 99h125v-89m-78 150V14" stroke="#e7eed5" fill="none" stroke-width="5"/><text x="330" y="90" fill="#326447" font-size="13">Сквер лип</text></g><path d="M16 -20C48 50 65 155 125 225s54 130 106 212" fill="none" stroke="#ebf3d8" stroke-width="62"/><path d="M16 -20C48 50 65 155 125 225s54 130 106 212" fill="none" stroke="#aacecf" stroke-width="46"/><path d="M42 183l94-30M114 313l91-30" fill="none" stroke="#fffdf5" stroke-width="14"/><circle cx="158" cy="251" r="13" fill="#e9eff8"/><circle cx="158" cy="251" r="7" fill="#436da6" stroke="white" stroke-width="2"/></svg>';
+}
+function op(value,label,sel){return '<option value="'+value+'"'+(sel===value?' selected':'')+'>'+label+'</option>'}
+function h(k,t,p){return '<section class="hero"><div><p class="kicker">'+k+'</p><h1 tabindex="-1">'+t+'</h1></div><p class="description">'+p+'</p></section>'}
+function empty(t,p,act){return '<div class="empty"><h2>'+t+'</h2><p class="fine">'+p+'</p><button class="primary" data-a="'+act+'">Сбросить фильтры</button></div>'}
+function headerRecord(){
+ app.innerHTML=h('Магазин винила','Канавка','Выберите жанр, послушайте фрагмент и подберите издание пластинки.')+
+ '<div class="filters"><label class="field query">Поиск<input type="search" id="query" placeholder="Релиз или исполнитель" maxlength="100" value="'+html(r.query)+'"></label><label class="field">Жанр<select id="genre">'+op('','Все жанры',r.genre)+op('Электроника','Электроника',r.genre)+op('Джаз','Джаз',r.genre)+'</select></label><button id="stock" aria-pressed="'+r.stock+'" data-a="stock">В наличии</button><button id="liked" aria-pressed="'+r.only+'" data-a="liked">Избранное</button><button id="basket" data-a="basket">Корзина</button></div>'+
+ '<div class="bar"><div id="r-tags" class="tags"></div><label class="field">Сортировка<select id="sort">'+op('new','Сначала новые',r.sort)+op('cheap','Сначала дешевле',r.sort)+'</select></label></div><div id="r-results"></div>';
+ listRecords();
+}
+function listRecords(){
+ const q=r.query.trim().toLowerCase();
+ const rows=R.filter(i=>(!r.genre||i.genre===r.genre)&&(!r.stock||i.stock)&&(!r.only||r.likes.has(i.id))&&(!q||[i.title,i.by].some(x=>x.toLowerCase().includes(q))));
+ rows.sort((a,b)=>r.sort==='cheap'?a.price-b.price:b.year-a.year);
+ const tag=(a,t)=>'<button data-a="'+a+'" aria-label="Снять фильтр '+t+'">'+t+' ×</button>';
+ document.querySelector('#r-tags').innerHTML=(r.genre?tag('no-genre',r.genre):'')+(r.stock?tag('stock','В наличии'):'')+(r.only?tag('liked','Избранное'):'')+'<span class="fine" role="status">'+rows.length+' из '+R.length+' релизов</span>';
+ document.querySelector('#stock').setAttribute('aria-pressed',r.stock);
+ document.querySelector('#liked').setAttribute('aria-pressed',r.only);
+ document.querySelector('#basket').textContent='Корзина'+(r.cart.length?' · '+r.cart.length:'');
+ document.querySelector('#r-results').innerHTML=rows.length?'<div class="recgrid">'+rows.map(i=>'<article class="record"><button class="record-card" data-a="record" data-id="'+i.id+'">'+art(i.id)+'<strong class="record-title">'+i.title+'</strong><small>'+i.by+' · '+i.year+'</small></button><div class="under"><div><span class="loud">'+rub(i.price)+'</span>'+(!i.stock?'<br><small class="stock">Нет в наличии</small>':'')+'</div><button class="save" aria-label="В избранное: '+i.title+'" aria-pressed="'+r.likes.has(i.id)+'" data-a="save" data-id="'+i.id+'">'+(r.likes.has(i.id)?'♥':'♡')+'</button></div></article>').join('')+'</div>':empty('Нет пластинок','Попробуйте другой жанр или снимите фильтр наличия.','reset-r');
+}
+function openDialog(kind,t){detailLabel.textContent=kind;body.innerHTML=t;if(!dialog.open)dialog.showModal()}
+let audio=null, stopTimer=null;
+function stopAudio(){
+ if(audio){audio.close().catch(()=>{});audio=null}
+ if(stopTimer){clearTimeout(stopTimer);stopTimer=null}
+ let b=document.querySelector('#play');if(b)b.textContent='Слушать';
+}
+function play(){
+ if(audio){stopAudio();return}
+ const AC=window.AudioContext||window.webkitAudioContext;
+ const b=document.querySelector('#play');
+ if(!AC){b.textContent='Звук недоступен';return}
+ try{
+  audio=new AC();audio.resume().catch(()=>stopAudio());
+  const notes=[0,7,12,7,3,10,15,10,0,7,14,12,3,7,10,7],start=audio.currentTime+.05;
+  notes.forEach((n,j)=>{const o=audio.createOscillator(),g=audio.createGain(),off=start+.44*j;o.type=j%2?'triangle':'sine';o.frequency.value=130.81*2**(n/12);g.gain.setValueAtTime(.001,off);g.gain.exponentialRampToValueAtTime(.14,off+.035);g.gain.exponentialRampToValueAtTime(.001,off+.56);o.connect(g).connect(audio.destination);o.start(off);o.stop(off+.59)});
+  b.textContent='Стоп';stopTimer=setTimeout(stopAudio,7750);
+ }catch{stopAudio();b.textContent='Не удалось воспроизвести'}
+}
+function record(i){
+ r.item=i;r.edition=0;
+ openDialog('Каталог пластинок','<div class="vinyl-detail"><div>'+art(i.id)+'</div><div class="stack"><div><h2 id="dialog-title">'+i.title+'</h2><p class="fine">'+i.by+' · '+i.genre+' · '+i.year+'</p></div><h3 id="vinyl-price">'+rub(i.price)+'</h3><label class="field s-line">Издание<select id="edition">'+i.ed.map((e,n)=>op(n,e,0)).join('')+'</select></label><div class="s-line"><p class="fine">'+i.track+' · фрагмент 8 с</p><div class="row media-controls"><button data-a="play" id="play">Слушать</button><div class="waveform" aria-hidden="true">'+Array.from({length:32},(_,n)=>'<i style="height:'+(6+Math.abs(Math.sin(n*12)*Math.cos(n*.17))*26)+'px"></i>').join('')+'</div></div></div><button class="primary" data-a="add" '+(!i.stock?'disabled':'')+'>'+(!i.stock?'Нет в наличии':'В корзину')+'</button><p id="cart-status" class="fine" aria-live="polite"></p></div></div>');
+}
+function basket(){
+ stopAudio();
+ const items=r.cart.map(e=>{const v=R.find(i=>i.id===e.id);return v?'<li class="split"><div><b>'+v.title+'</b><br><small>'+v.ed[e.edition]+' · '+rub(v.price+(e.edition?400:0))+'</small></div><button data-a="remove" data-id="'+e.id+'" data-ed="'+e.edition+'" aria-label="Убрать '+v.title+' из корзины">Убрать</button></li>':''}).join('');
+ openDialog('Каталог пластинок','<section class="stack"><h2 id="dialog-title">Корзина</h2>'+(!items?'<p>Пока пусто.</p>':'<ul>'+items+'</ul>')+'<p class="fine">Оплата недоступна.</p></section>');
+}
+function headerSpace(){
+ app.innerHTML=h('Бронирование рабочего места','У окна','Сравните цены за весь визит и выберите стол по плану зала.')+
+ '<div class="filters"><label class="field">Время<select id="period">'+Object.entries(periods).map(([id,p])=>op(id,p.label,s.period)).join('')+'</select></label><label class="field">Район<select id="area">'+op('','Все районы',s.area)+op('Центр','Центр',s.area)+op('Набережная','Набережная',s.area)+'</select></label><button data-a="quiet" id="quiet" aria-pressed="'+s.quiet+'">Тихий зал</button></div><div class="bar"><div class="tags" id="s-tags"></div></div><div id="s-results"></div>';
+ listSpaces();
+}
+function listSpaces(){
+ const rows=S.filter(p=>(!s.area||p.area===s.area)&&(!s.quiet||p.quiet)&&desks(p).length);
+ if(!rows.some(p=>p.id===s.spot))s.spot=rows[0]?.id||'';
+ document.querySelector('#quiet').setAttribute('aria-pressed',s.quiet);
+ document.querySelector('#s-tags').innerHTML=(s.area?'<button data-a="no-area" aria-label="Снять фильтр Район">'+s.area+' ×</button>':'')+(s.quiet?'<button data-a="quiet" aria-label="Снять фильтр Тихий зал">Тихий зал ×</button>':'')+'<span class="fine" role="status">'+rows.length+' из '+S.length+' пространств</span>';
+ document.querySelector('#s-results').innerHTML=!rows.length?empty('Нет свободных мест','Измените время или выберите другой район.','reset-s'):'<div class="maplayout"><div class="map" aria-label="Карта районов">'+lookmap()+rows.map(p=>'<button class="pin" data-a="pin" data-id="'+p.id+'" aria-pressed="'+(s.spot===p.id)+'" aria-label="'+p.title.replace(/[«»]/g,'')+' на карте, '+rub(cost(p))+'" style="left:'+p.x+'%;top:'+p.y+'%">'+rub(cost(p))+'</button>').join('')+'</div><div class="places">'+[...rows].sort((a,b)=>Number(b.id===s.spot)-Number(a.id===s.spot)).map(p=>'<article class="place'+(p.id===s.spot?' on':'')+'"><div class="split"><h3>'+p.title+'</h3><strong>'+rub(cost(p))+'</strong></div><p class="fine">'+p.address+' · '+p.area+'</p><p>'+desks(p).length+' из 12 мест'+(p.quiet?' · Тихий зал':'')+'</p><button class="'+(p.id===s.spot?'primary':'')+'" data-a="room" data-id="'+p.id+'">Выбрать место</button></article>').join('')+'</div></div>';
+}
+function room(p){
+ const available=desks(p);
+ openDialog('План коворкинга','<section class="stack"><h2 id="dialog-title">'+p.title+'</h2><p class="fine">'+periods[s.period].label+' · '+p.address+'</p><div class="plan"><div class="plan-edge">Окна</div><div class="plan-grid" role="group" aria-label="Выбор стола">'+Array.from({length:12},(_,n)=>{const v=n+1;return '<button data-a="desk" data-id="'+v+'" aria-label="Стол '+v+(available.includes(v)?'':' занят')+'" aria-pressed="false" '+(!available.includes(v)?'disabled':'')+'>'+ (available.includes(v)?String(v).padStart(2,'0'):'×') +'</button>'}).join('')+'</div><div class="plan-edge">Вход</div></div><div class="legend"><span><b></b>Свободно</span><span><b class="selected"></b>Ваш стол</span><span><b class="busy"></b>Занято</span></div><div class="split s-line"><div><h3 id="desk-name">Стол не выбран</h3><small id="desk-hint">Чтобы выбрать, нажмите на свободный стол.</small></div><strong id="desk-price">'+rub(p.cost)+' × '+periods[s.period].hours+' ч</strong></div><button class="primary" id="confirm-seat" data-a="confirm-seat" disabled>Сохранить выбор · '+rub(cost(p))+'</button><p class="saved" id="selection-status" role="status" hidden></p></section>');
+}
+function choose(d){
+ s.desk=d;
+ document.querySelectorAll('.plan-grid button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.id===d));
+ document.querySelector('#desk-name').textContent='Стол '+String(d).padStart(2,'0');
+ document.querySelector('#desk-hint').textContent=d<=4?'У окна. Розетка у стены.':d<=8?'В центре зала. Большая столешница.':'Рядом со входом. Удобно, если нужно выйти на звонок.';
+ document.querySelector('#confirm-seat').disabled=false;
+ document.querySelector('#selection-status').hidden=true;
+}
+let active='records';
+function use(k,focus=false){
+ if(dialog.open)dialog.close();
+ active=k;document.body.classList.toggle('window',k==='spaces');
+ document.querySelectorAll('[data-demo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.demo===k));
+ if(k==='records')headerRecord();else headerSpace();
+ if(focus)app.querySelector('h1').focus();
+}
+function restore(action,id){
+ let choices=[...document.querySelectorAll('button[data-a="'+action+'"]')];
+ let next=id?choices.find(b=>b.dataset.id===id):choices[0];if(next)next.focus();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.demo){if(b.dataset.demo!==active)use(b.dataset.demo,true);return}
+ if(b.id==='close'){dialog.close();return}
+ const a=b.dataset.a,id=b.dataset.id;
+ if(a==='stock'){r.stock=!r.stock;listRecords();if(!b.isConnected)document.querySelector('#stock').focus()}
+ if(a==='liked'){r.only=!r.only;listRecords();if(!b.isConnected)document.querySelector('#liked').focus()}
+ if(a==='no-genre'){r.genre='';document.querySelector('#genre').value='';listRecords();document.querySelector('#genre').focus()}
+ if(a==='reset-r'){Object.assign(r,{genre:'',stock:false,query:'',only:false});headerRecord();document.querySelector('#query').focus()}
+ if(a==='record')record(R.find(i=>i.id===id));
+ if(a==='save'){r.likes.has(id)?r.likes.delete(id):r.likes.add(id);set('likes',[...r.likes]);listRecords();restore(a,id);if(r.only&&!document.querySelector('.record-card'))document.querySelector('#liked').focus()}
+ if(a==='basket')basket();
+ if(a==='add'){const entry={id:r.item.id,edition:r.edition};if(!r.cart.some(t=>t.id===entry.id&&t.edition===entry.edition)){r.cart.push(entry);set('cart',r.cart)}
+  document.querySelector('#basket').textContent='Корзина · '+r.cart.length;
+  document.querySelector('#cart-status').textContent='Добавлено в корзину.'}
+ if(a==='remove'){r.cart=r.cart.filter(x=>x.id!==id||x.edition!==+b.dataset.ed);set('cart',r.cart);listRecords();basket();document.querySelector('#close').focus()}
+ if(a==='play')play();
+ if(a==='quiet'){s.quiet=!s.quiet;listSpaces();if(!b.isConnected)document.querySelector('#quiet').focus()}
+ if(a==='no-area'){s.area='';document.querySelector('#area').value='';listSpaces();document.querySelector('#area').focus()}
+ if(a==='reset-s'){Object.assign(s,{area:'',quiet:false,period:'afternoon'});headerSpace();document.querySelector('#period').focus()}
+ if(a==='pin'){s.spot=id;listSpaces();restore(a,id)}
+ if(a==='room'){s.spot=id;s.desk=null;room(S.find(i=>i.id===id))}
+ if(a==='desk')choose(+id);
+ if(a==='confirm-seat'&&s.desk!==null){
+  const p=S.find(x=>x.id===s.spot);
+  if(!p||!desks(p).includes(s.desk))return;
+  s.saved={spot:p.id,desk:s.desk,period:s.period};set('seat',s.saved);
+  const msg=document.querySelector('#selection-status');msg.textContent='Стол '+s.desk+' выбран. Бронь не оформлена.';msg.hidden=false;
+ }
+});
+app.addEventListener('input',e=>{if(e.target.id==='query'){r.query=e.target.value;listRecords()}});
+document.addEventListener('change',({target:t})=>{
+ if(t.id==='genre'){r.genre=t.value;listRecords()}
+ if(t.id==='sort'){r.sort=t.value;listRecords()}
+ if(t.id==='area'){s.area=t.value;listSpaces()}
+ if(t.id==='period'){s.period=t.value;listSpaces()}
+ if(t.id==='edition'){r.edition=+t.value;document.querySelector('#vinyl-price').textContent=rub(r.item.price+(r.edition?400:0));document.querySelector('#cart-status').textContent=''}
+});
+let lastFocus=null;dialog.addEventListener('close',()=>{stopAudio();if(lastFocus?.isConnected)lastFocus.focus()});
+document.addEventListener('click',e=>{if(e.target.closest('button[data-a="record"],button[data-a="room"],button[data-a="basket"]'))lastFocus=e.target.closest('button')},true);
+use(location.hash==='#u-okna'?'spaces':'records');
+</script>
+</body>
+</html>
